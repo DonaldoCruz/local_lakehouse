@@ -1,0 +1,20 @@
+version 2:
+
+models:
+  - name: daily_revenue
+    description: Daily taxi revenue aggregated by vendor.
+    columns:
+      - name: trip_date
+        description: Date of trips
+        tests:
+          - not_null
+      - name: total_revenue
+        description: Total revenue for the day
+        tests:
+          - not_null
+      - name: total_trips
+        description: Number of trips
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
